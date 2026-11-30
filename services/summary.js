@@ -33,8 +33,19 @@ async function requestAI(messages, maxTokens = 800) {
             if (!response.ok) {
                 const errorBody = await response.text();
 
+                const isDailyQuotaExceeded =
+                    response.status === 429 &&
+                    /GenerateRequestsPerDay|requests per day|daily.*quota/i.test(errorBody);
+
+                if (isDailyQuotaExceeded) {
+                    console.warn(
+                        '[AI Quota] Daily request quota exceeded. Skipping retries.'
+                    );
+                }
+
                 if (
                     retryableStatuses.includes(response.status) &&
+                    !isDailyQuotaExceeded &&
                     attempt < maxRetries
                 ) {
                     const delay = (2 ** (attempt + 1)) * 1000
