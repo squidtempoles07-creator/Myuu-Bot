@@ -1,6 +1,6 @@
 
 /**
- * Send a request to the configured AI provider.
+ * Send a request to the configured AI provider with retry support.
  */
 async function requestAI(messages, maxTokens = 800) {
     const apiUrl = process.env.AI_PROVIDER_URL;
@@ -11,36 +11,76 @@ async function requestAI(messages, maxTokens = 800) {
         throw new Error('AI configuration is incomplete. Check your .env file.');
     }
 
-    const response = await fetch(apiUrl, {
-        method: 'POST',
-        headers: {
-            'Content-Type': 'application/json',
-            Authorization: `Bearer ${apiKey}`
-        },
-        body: JSON.stringify({
-            model,
-            messages,
-            temperature: 0.3,
-            max_tokens: maxTokens
-        })
-    });
+    const maxRetries = 3;
+    const retryableStatuses = [408, 429, 500, 502, 503, 504];
 
-    if (!response.ok) {
-        const errorBody = await response.text();
+    for (let attempt = 0; attempt <= maxRetries; attempt++) {
+        try {
+            const response = await fetch(apiUrl, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    Authorization: `Bearer ${apiKey}`
+                },
+                body: JSON.stringify({
+                    model,
+                    messages,
+                    temperature: 0.3,
+                    max_tokens: maxTokens
+                })
+            });
 
-        throw new Error(
-            `AI API request failed (${response.status}): ${errorBody}`
-        );
+            if (!response.ok) {
+                const errorBody = await response.text();
+
+                if (
+                    retryableStatuses.includes(response.status) &&
+                    attempt < maxRetries
+                ) {
+                    const delay = (2 ** (attempt + 1)) * 1000
+                        + Math.random() * 1000;
+
+                    console.warn(
+                        `[AI Retry] Request failed (${response.status}). ` +
+                        `Retrying in ${(delay / 1000).toFixed(1)} seconds... ` +
+                        `Attempt ${attempt + 1}/${maxRetries}.`
+                    );
+
+                    await new Promise(resolve => setTimeout(resolve, delay));
+                    continue;
+                }
+
+                throw new Error(
+                    `AI API request failed (${response.status}): ${errorBody}`
+                );
+            }
+
+            const result = await response.json();
+            const content = result.choices?.[0]?.message?.content;
+
+            if (!content) {
+                throw new Error('AI returned an empty response.');
+            }
+
+            return content.trim();
+
+        } catch (error) {
+            if (attempt >= maxRetries || error.message.startsWith('AI API request failed')) {
+                throw error;
+            }
+
+            const delay = (2 ** (attempt + 1)) * 1000
+                + Math.random() * 1000;
+
+            console.warn(
+                `[AI Retry] Request failed: ${error.message}. ` +
+                `Retrying in ${(delay / 1000).toFixed(1)} seconds... ` +
+                `Attempt ${attempt + 1}/${maxRetries}.`
+            );
+
+            await new Promise(resolve => setTimeout(resolve, delay));
+        }
     }
-
-    const result = await response.json();
-    const content = result.choices?.[0]?.message?.content;
-
-    if (!content) {
-        throw new Error('AI returned an empty response.');
-    }
-
-    return content.trim();
 }
 
 /**
