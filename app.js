@@ -32,6 +32,50 @@ const activeGames = {};
 
 let discordClient = null;
 
+function getFriendlySummaryError(error) {
+    const message = error.message || '';
+
+    if (
+        /GenerateRequestsPerDay|requests per day|daily.*quota/i.test(message)
+    ) {
+        return 'Kuota harian AI sedang habis. Silakan coba lagi setelah kuota diperbarui.';
+    }
+
+    if (message.includes('AI API request failed (503)')) {
+        return 'Layanan AI sedang sibuk. Silakan coba beberapa saat lagi.';
+    }
+
+    if (message.includes('AI API request failed (429)')) {
+        return 'Permintaan ke layanan AI terlalu banyak. Silakan coba lagi nanti.';
+    }
+
+    if (message.includes('AI API request failed (401)')) {
+        return 'Konfigurasi API AI bermasalah. Silakan hubungi administrator.';
+    }
+
+    if (
+        message.includes('fetch failed') ||
+        message.includes('HeadersTimeoutError') ||
+        message.includes('ETIMEDOUT')
+    ) {
+        return 'Tidak dapat terhubung ke layanan AI. Silakan coba lagi nanti.';
+    }
+
+    if (message.includes('AI configuration is incomplete')) {
+        return 'Konfigurasi AI belum lengkap. Silakan hubungi administrator.';
+    }
+
+    if (
+        message.includes('Dates must use') ||
+        message.includes('Invalid calendar date') ||
+        message.includes('Start date cannot')
+    ) {
+        return message;
+    }
+
+    return 'Terjadi kesalahan saat membuat summary. Silakan coba lagi nanti.';
+}
+
 function parseDateRange(startDate, endDate) {
     const datePattern = /^\d{4}-\d{2}-\d{2}$/;
 
