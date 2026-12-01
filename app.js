@@ -301,7 +301,7 @@ app.post('/interactions', verifyKeyMiddleware(process.env.PUBLIC_KEY), async fun
                 {
                     method: 'PATCH',
                     body: {
-                        content: `**Summary failed:** ${error.message}`
+                        content: `**Summary failed:** ${getFriendlySummaryError(error)}`
                     }
                 }
             ).catch(updateError => {
