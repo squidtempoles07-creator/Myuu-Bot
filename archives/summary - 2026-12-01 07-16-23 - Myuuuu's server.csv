@@ -1,0 +1,5 @@
+"summary_id","guild_id","guild_name","selected_channels","period_start","period_end","total_messages","human_messages","bot_messages","unique_users","messages_with_attachments","edited_messages","channel_statistics","top_contributors","summary","processed_messages","processed_chunks","created_at"
+"48dbc9d6-e228-4ef6-9971-311ac516b6c3","1567755149470994552","Myuuuu's server","[{""id"":""1567755159713480858"",""name"":""general""}]","2026-11-01T00:00:00.000Z","2026-11-30T23:59:59.999Z","57","39","18","2","2","1","[{""channelId"":""1567755159713480858"",""channelName"":""general"",""messageCount"":57}]","[{""authorId"":""1123236859053625455"",""authorName"":""myuuucel."",""messageCount"":28},{""authorId"":""428519138445754378"",""authorName"":""zoelart"",""messageCount"":11}]","Here is a summary of the provided Discord conversation:
+
+### Main Topics and Discussions
+* **Bot Command Testing & API Failures:** Users (`myuuucel.` and `zoelart`) repeatedly attempted to run the `/summary` command using the bot ""The Curious Myuu."" The bot","57","1","2026-12-01T07:16:23.362Z"

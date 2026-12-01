@@ -38,19 +38,19 @@ function getFriendlySummaryError(error) {
     if (
         /GenerateRequestsPerDay|requests per day|daily.*quota/i.test(message)
     ) {
-        return 'Kuota harian AI sedang habis. Silakan coba lagi setelah kuota diperbarui.';
+        return 'The AI daily quota has been reached. Please try again after the quota resets.';
     }
 
     if (message.includes('AI API request failed (503)')) {
-        return 'Layanan AI sedang sibuk. Silakan coba beberapa saat lagi.';
+        return 'The AI service is currently busy. Please try again in a few moments.';
     }
 
     if (message.includes('AI API request failed (429)')) {
-        return 'Permintaan ke layanan AI terlalu banyak. Silakan coba lagi nanti.';
+        return 'Too many requests to the AI service. Please try again later.';
     }
 
     if (message.includes('AI API request failed (401)')) {
-        return 'Konfigurasi API AI bermasalah. Silakan hubungi administrator.';
+        return 'There is an issue with the AI API configuration. Please contact the administrator.';
     }
 
     if (
@@ -58,11 +58,11 @@ function getFriendlySummaryError(error) {
         message.includes('HeadersTimeoutError') ||
         message.includes('ETIMEDOUT')
     ) {
-        return 'Tidak dapat terhubung ke layanan AI. Silakan coba lagi nanti.';
+        return 'Unable to connect to the AI service. Please try again later.';
     }
 
     if (message.includes('AI configuration is incomplete')) {
-        return 'Konfigurasi AI belum lengkap. Silakan hubungi administrator.';
+        return 'The AI configuration is incomplete. Please contact the administrator.';
     }
 
     if (
@@ -73,7 +73,7 @@ function getFriendlySummaryError(error) {
         return message;
     }
 
-    return 'Terjadi kesalahan saat membuat summary. Silakan coba lagi nanti.';
+    return 'An error occurred while generating the summary. Please try again later.';
 }
 
 function parseDateRange(startDate, endDate) {
