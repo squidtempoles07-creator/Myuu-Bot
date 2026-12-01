@@ -1,0 +1,21 @@
+"summary_id","guild_id","guild_name","selected_channels","period_start","period_end","total_messages","human_messages","bot_messages","unique_users","messages_with_attachments","edited_messages","channel_statistics","top_contributors","summary","processed_messages","processed_chunks","created_at"
+"d46b15cf-adcc-44f4-9a3a-3b3e708b486f","1567755149470994552","Myuuuu's server","[{""id"":""1567755159713480858"",""name"":""general""}]","2026-11-01T00:00:00.000Z","2026-11-30T23:59:59.999Z","57","39","18","2","2","1","[{""channelId"":""1567755159713480858"",""channelName"":""general"",""messageCount"":57}]","[{""authorId"":""1123236859053625455"",""authorName"":""myuuucel."",""messageCount"":28},{""authorId"":""428519138445754378"",""authorName"":""zoelart"",""messageCount"":11}]","Here is a summary of the provided Discord conversation:
+
+### Main Topics and Discussions
+* **Bot Command Testing and Failures:** Users (primarily `myuuucel.` and `zoelart`) repeatedly tried running the `/summary` command using the bot **The Curious Myuu**. The bot frequently encountered errors, including invalid date formatting, expired API keys (401), exhausted API credits (429), network fetch failures, and service unavailability due to high demand (503).
+* **Server/UI Changes:** `myuuucel.` and `zoelart` discussed recent aesthetic and configuration changes in the server, noting a GTA theme, altered names, and a 5-second slowmode/timer setting.
+* **Wordle Activity:** Automated updates from the Wordle bot tracked user gameplay and reported a 1-day streak.
+
+### Important Events and Announcements
+* **Wordle Streak:** The Wordle bot announced that the group achieved a 1-day streak, highlighting a 1/6 completion score.
+* **Bot Summary Generation:** The Curious Myuu briefly posted a partial summary for `#general` on November 17, 2026, before further execution attempts failed.
+
+### Community Questions and Concerns
+* **Bot Functionality:** `zoelart` questioned why they could not access or run the `/summary` command.
+* **Channel Settings:** `zoelart` asked how to revert the active 5-second timer setting back to normal.
+
+### Decisions or Conclusions
+* No technical fixes or solutions were reached regarding the bot errors or channel settings; `myuuucel.` noted they did not know the answers.
+
+### Interesting Community Interactions
+* **Casual Banter:** `myuuucel.` and `zoelart` shared brief, humorous","57","1","2026-12-01T08:30:12.028Z"
