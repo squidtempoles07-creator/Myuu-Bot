@@ -207,22 +207,22 @@ app.post('/interactions', verifyKeyMiddleware(process.env.PUBLIC_KEY), async fun
 
             const statistics = getStatistics(statsAccumulator);
 
-            const archive = await exportSummaryToCsv({
-                guildId: req.body.guild_id,
-                guildName: channel.guild.name,
-                channels: [
-                    {
-                        id: channel.id,
-                        name: channel.name
-                    }
-                ],
-                periodStart: start.toISOString(),
-                periodEnd: end.toISOString(),
-                statistics,
-                summary: result.summary,
-                processedMessages: result.processedMessages,
-                processedChunks: result.processedChunks
-            });
+            // const archive = await exportSummaryToCsv({
+            //     guildId: req.body.guild_id,
+            //     guildName: channel.guild.name,
+            //     channels: [
+            //         {
+            //             id: channel.id,
+            //             name: channel.name
+            //         }
+            //     ],
+            //     periodStart: start.toISOString(),
+            //     periodEnd: end.toISOString(),
+            //     statistics,
+            //     summary: result.summary,
+            //     processedMessages: result.processedMessages,
+            //     processedChunks: result.processedChunks
+            // });
 
             try {
                 await sendSummaryToDashboard({
