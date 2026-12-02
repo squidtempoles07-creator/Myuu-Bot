@@ -1,3 +1,4 @@
+import { randomUUID } from 'node:crypto';
 import { startGateway } from './gateway.js';
 import 'dotenv/config';
 import express from 'express';
@@ -207,6 +208,9 @@ app.post('/interactions', verifyKeyMiddleware(process.env.PUBLIC_KEY), async fun
 
             const statistics = getStatistics(statsAccumulator);
 
+            const summaryId = randomUUID();
+            const createdAt = new Date().toISOString();
+
             // const archive = await exportSummaryToCsv({
             //     guildId: req.body.guild_id,
             //     guildName: channel.guild.name,
@@ -226,7 +230,7 @@ app.post('/interactions', verifyKeyMiddleware(process.env.PUBLIC_KEY), async fun
 
             try {
                 await sendSummaryToDashboard({
-                    summary_id: archive.summaryId,
+                    summary_id: summaryId,
                     guild_id: req.body.guild_id,
                     guild_name: channel.guild.name,
                     channels: [
@@ -254,7 +258,7 @@ app.post('/interactions', verifyKeyMiddleware(process.env.PUBLIC_KEY), async fun
                     })),
                     summary: result.summary,
                     processed_messages: result.processedMessages,
-                    creatime: archive.createdAt
+                    creatime: createdAt
                 });
 
                 console.log('[Dashboard] Summary successfully saved.');
@@ -271,7 +275,7 @@ app.post('/interactions', verifyKeyMiddleware(process.env.PUBLIC_KEY), async fun
                 ''
             ].join('\n');
 
-            const truncationNotice = '\n\n[Summary truncated. Full summary saved in CSV.]';
+            const truncationNotice = '\n\n[Summary truncated to fit Discord message limit.]';
 
             const remainingCharacters = 2000 - header.length - truncationNotice.length;
 
@@ -290,7 +294,7 @@ app.post('/interactions', verifyKeyMiddleware(process.env.PUBLIC_KEY), async fun
             );
 
             console.log(
-                `[Summary] Generated ${result.processedMessages} messages. Archive: ${archive.filePath}`
+                `[Summary] Generated ${result.processedMessages} messages.`
             );
 
         } catch (error) {
