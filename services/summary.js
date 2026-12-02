@@ -25,8 +25,9 @@ async function requestAI(messages, maxTokens = 800) {
                 body: JSON.stringify({
                     model,
                     messages,
-                    temperature: 0.3,
-                    max_tokens: maxTokens
+                    // temperature: 0.3,
+                    // max_tokens: maxTokens
+                    max_completion_tokens: maxTokens
                 })
             });
 
